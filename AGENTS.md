@@ -56,8 +56,8 @@ Browser variables are compiled into the bundle, so neither is secret.
 
 ## Read Before Touching This
 
-### `.env` is tracked
-`.env` is committed to git even though `.gitignore` does not list it. Do not read, print or edit it. Untrack it with `git rm --cached .env` and add it to `.gitignore` in a dedicated PR after the operator confirms nothing sensitive was ever in it; if something was, the history needs cleaning too.
+### `.env` stays untracked
+`.env` was committed until December 2026. It held only public browser values, so history was not rewritten. It is now gitignored; keep real values in `.env.local` or in Vercel project settings, never in `.env.example`.
 
 ### Lint is red on `main`
 `npm run lint` reports 3 errors (`no-empty-object-type` in `ui/textarea.tsx` and `ui/command.tsx`, `no-require-imports` in `tailwind.config.ts`) and 7 warnings. Fix the code; do not loosen `eslint.config.js`.
